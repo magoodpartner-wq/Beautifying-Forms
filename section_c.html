@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section C：進階排版與功能維護模板庫</title>
+    <style>
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-main: #f8fafc;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --card-bg: #ffffff;
+    --accent-green: #10b981;
+    --accent-green-light: #ecfdf5;
+    --accent-red: #ef4444;
+    --accent-red-light: #fef2f2;
+    --accent-amber: #f59e0b;
+    --accent-amber-light: #fef3c7;
+    --border-color: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: #1e293b;
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.navbar-brand {
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.navbar-links {
+    display: flex;
+    gap: 15px;
+}
+
+.navbar-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.navbar-links a:hover {
+    color: #ffffff;
+    background-color: rgba(255,255,255,0.1);
+}
+
+.navbar-links a.active {
+    color: #ffffff;
+    background-color: var(--primary);
+    font-weight: bold;
+}
+
+.container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.header-banner {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.header-banner h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+/* Avatar / Profile styles */
+.avatar-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.avatar-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 4px solid #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-placeholder-text {
+    font-size: 0.85rem;
+    color: #ffffff;
+    font-weight: bold;
+    line-height: 1.3;
+    padding: 5px;
+}
+
+.meta-info {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.meta-badge {
+    background-color: rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.card h2 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: #1e293b;
+    border-left: 5px solid var(--primary);
+    padding-left: 12px;
+    text-align: left;
+}
+
+.card h3 {
+    font-size: 1.15rem;
+    margin: 20px 0 10px 0;
+    color: #334155;
+    text-align: left;
+}
+
+.shortcut-box {
+    background-color: var(--accent-amber-light);
+    border-left: 5px solid var(--accent-amber);
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.shortcut-box h3 {
+    margin-top: 0;
+    color: #92400e;
+}
+
+.step-number {
+    display: inline-block;
+    background-color: #e2e8f0;
+    color: #334155;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-weight: bold;
+    margin-right: 8px;
+    font-size: 0.9rem;
+}
+
+.step-block {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--border-color);
+    text-align: left;
+}
+
+.step-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.prompt-container {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    padding: 20px;
+    border-radius: 8px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.9rem;
+    margin: 15px 0;
+    position: relative;
+    white-space: pre-wrap;
+    overflow-x: auto;
+    text-align: left;
+}
+
+.btn-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+    justify-content: flex-start;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+.btn-secondary:hover {
+    background-color: #cbd5e1;
+}
+
+.style-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.style-card {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    background-color: #f1f5f9;
+    text-align: left;
+}
+
+.style-card h4 {
+    margin-bottom: 5px;
+    color: var(--primary);
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 0.95rem;
+}
+
+th, td {
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #f1f5f9;
+    color: #334155;
+    font-weight: bold;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.badge-green {
+    background-color: var(--accent-green-light);
+    color: var(--accent-green);
+}
+
+.badge-red {
+    background-color: var(--accent-red-light);
+    color: var(--accent-red);
+}
+
+.footer {
+    text-align: center;
+    margin-top: 5px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.alert-danger {
+    background-color: var(--accent-red-light);
+    border-left: 4px solid var(--accent-red);
+    padding: 12px;
+    border-radius: 6px;
+    margin: 10px 0;
+    font-size: 0.9rem;
+    text-align: left;
+}
+</style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">🎨 表單究極美化工作坊</a>
+            <div class="navbar-links">
+                <a href="index.html">🏠 首頁導引</a>
+                <a href="section_a.html">1️⃣ GAS自動生成</a>
+                <a href="section_b.html">2️⃣ Canvas美化</a>
+                <a href="section_c.html" class="active">3️⃣ 進階維護庫</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>📊 Section C：進階排版與功能維護模板庫</h2>
+            <p>當您的美化網頁生成後，新手在後續營運與修改維護時，最常遇到的進階擴充需求，請直接查閱並使用下方專用指令模板。</p>
+        </div>
+
+        <div class="card">
+            <h2>📅 模板 1：網頁前端分頁（引導式問卷設計）</h2>
+            <p>如果您希望美化網頁有流暢的分頁效果（填完前三題，按「下一頁」再填後面），<strong>千萬不要在 Google 表單後台設定分頁</strong>（會造成原始碼斷裂無法正常讀取）。</p>
+            <p>正確做法：保持後台為單一長頁面，直接在已經美化好的 <strong>Gemini Canvas 視窗中</strong>，對對話框輸入以下微調指令：</p>
+            
+            <div class="prompt-container">請針對目前 Canvas 中的網頁進行「分頁（引導式）排版」調整：
+- 第一頁請斷在第 3 題之後
+- 第二頁顯示剩餘題目
+- 請幫我加上設計流暢的「下一頁」與「提交」互動按鈕，並於頂部加上精美進度條。</div>
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="alert('提示詞已選取，請手動複製上方框內文字')">📋 複製分頁微調指令</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔧 模板 2：後續維護與欄位異動處理指南（SOP）</h2>
+            <p>當問卷系統已經上線，未來面臨題目變更或修改時，新手應遵循的處理原則：</p>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>題目異動類型</th>
+                            <th>系統影響程度</th>
+                            <th>新手應對處理步驟 (SOP)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>僅修改「文字字面敘述」</strong><br>(如：改錯字、換句話說)</td>
+                            <td><span class="badge badge-green">🟢 輕微</span><br>不影響後台串接機制</td>
+                            <td>直接在 <strong>Google 表單後台修改</strong> 即可；或是直接在 Gemini Canvas 網頁原始碼中找到對應的中文字進行修改，原本的美化網頁可直接繼續使用。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>增減「題目數量、行列欄位」</strong><br>(如：多增加一題、刪除選項)</td>
+                            <td><span class="badge badge-red">🔴 嚴重</span><br>表單底層 ID 已發生變更</td>
+                            <td><strong>必須重新執行 Section B 的美化步驟。</strong> 請先在表單後台增減好新欄位，重新開啟「填寫問卷連結」擷取最新的「網頁原始碼」，再丟回 Gemini 重新跑一次 Canvas 美化，才能正確綁定新的欄位 ID，否則資料會無法送出。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📊 Step 3：資料同步測試與最終發布</h2>
+            <p>1. 在美化完成的 Gemini Canvas 網頁上，<strong>實際試填一份問卷</strong>並點擊提交。</p>
+            <p>2. 回到您的 Google 表單後台（或連結的 Google 試算表），確認這筆測試資料**是否有成功且即時同步寫入**。</p>
+            <p>3. 確認一切正常後，點擊 Gemini 頁面右上角的 **「共用」➔「分享」**。</p>
+            <p style="margin-top: 10px; font-weight: bold; color: var(--primary);">🎉 【新手出關！】未來對外收集資料時，改為提供這個 Gemini 的分享連結。填答者就能在精品級的客製化網頁中填寫，而數據依然會安全無誤地回收至您的 Google 表單中！</p>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 AI 行銷自動化工作坊 · 打造高質感問卷調查頁面</p>
+        </div>
+    </div>
+
+</body>
+</html>
